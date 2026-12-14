@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE Trade Kit — Trading Tools & Local Backups for Path of Exile 1 & 2</title>
+  <meta name="description" content="Fast, local first trading tools, structured bookmark libraries, fuzzy search, poe.ninja conversions, and portable backups for Path of Exile 1 and Path of Exile 2.">
+  <link rel="icon" type="image/png" href="chaos-orb.png">
+  <style>
+    :root {
+      --bg: #080a10;
+      --surface: #0f131d;
+      --surface-2: #151b29;
+      --border: #232c42;
+      --text: #e6ecf8;
+      --muted: #98a4be;
+      --gold: #f0b95b;
+      --gold-dim: rgba(240, 185, 91, 0.14);
+      --cyan: #58c4dc;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(240, 185, 91, 0.12), transparent 48%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 80px; }
+    header.hero {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 36px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--surface), #0b0e16);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand-row img { width: 58px; height: 58px; border-radius: 14px; border: 1px solid rgba(240, 185, 91, 0.35); background: #090b10; padding: 4px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--gold-dim);
+      border: 1px solid rgba(240, 185, 91, 0.35);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .lead { margin: 0; font-size: 1.08rem; color: var(--muted); max-width: 740px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--gold); color: #090b10; border-color: var(--gold); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
+    section { margin-top: 44px; }
+    h2 { font-size: 1.55rem; margin: 0 0 16px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: #fff; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .steps { display: grid; gap: 12px; counter-reset: step; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px 18px 60px;
+      position: relative;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(240, 185, 91, 0.4);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      font-family: ui-monospace, monospace;
+    }
+    .step strong { color: #fff; }
+    .step p { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: var(--cyan);
+    }
+    .callout {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      background: rgba(240, 185, 91, 0.08);
+      border: 1px solid rgba(240, 185, 91, 0.3);
+      font-size: 0.94rem;
+      color: #f6e4c1;
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <img src="chaos-orb.png" alt="PoE Trade Kit Chaos Orb icon">
+        <div>
+          <span class="badge">v2.2.0 &bull; Manifest V3 &bull; PoE 1 &amp; PoE 2</span>
+          <h1>PoE Trade Kit</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Fast, local first trading tools, structured bookmark libraries, fuzzy autocomplete, live market conversions, and portable JSON backups for Path of Exile 1 and Path of Exile 2 on desktop Chromium browsers.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Leuie/trade-kit/releases/latest">Download v2.2.0 Release ZIP</a>
+        <a class="btn btn-secondary" href="https://github.com/Leuie/trade-kit">View Source on GitHub</a>
+        <a class="btn btn-secondary" href="#setup">Setup &amp; Install Guide</a>
+      </div>
+    </header>
+
+    <section id="who-what-why">
+      <h2>Who, What &amp; Why</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Who It Is For</h3>
+          <p>Built by Miguel Viddy (<code>Leuie</code>) for Path of Exile 1 and Path of Exile 2 players on Brave, Chrome, Edge, Vivaldi, and Opera who run multiple live trade searches across leagues and characters.</p>
+        </div>
+        <div class="card">
+          <h3>What It Does</h3>
+          <p>Adds a clean right side dock and shared toolbar popup directly onto the official trade sites with categorized folders, custom cover artwork, fuzzy search, <code>poe.ninja</code> conversions, pinned comparisons, and full JSON backups.</p>
+        </div>
+        <div class="card">
+          <h3>Why It Exists</h3>
+          <p>Zero accounts, zero cloud lock in, and zero framework bloat. Your trade library stays 100% local in your browser with portable JSON exports and smooth migration from original Better Trading backups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Core Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Dual Game Architecture</h3>
+          <p>Works natively on <code>pathofexile.com/trade</code> and <code>pathofexile2.com/trade</code>. Saved and Recent tabs automatically filter to the active game while backups preserve both.</p>
+        </div>
+        <div class="card">
+          <h3>Categories, Folders &amp; Art</h3>
+          <p>Group searches into collapsible categories and folders with drag and drop reordering, pins, notes, completion tracking, archives, and original fan art icons or custom uploaded covers.</p>
+        </div>
+        <div class="card">
+          <h3>Fuzzy Autocomplete</h3>
+          <p>Enabled by default for item and stat filters so you never have to type <code>~</code> manually. Start a query with a space for a single exact search, or toggle it anytime under Tools.</p>
+        </div>
+        <div class="card">
+          <h3>Market Rates &amp; Comparisons</h3>
+          <p>Displays cached <code>poe.ninja</code> currency estimates in supported PC leagues, includes a manual currency converter fallback, and lets you temporarily pin listings inside the trade tab for side by side comparison.</p>
+        </div>
+        <div class="card">
+          <h3>Portable Local Backups</h3>
+          <p>Download a complete JSON backup of bookmarks, folder covers, ordering, history, and preferences. Export individual folders or categories to share with friends or guildmates.</p>
+        </div>
+        <div class="card">
+          <h3>Better Trading Import</h3>
+          <p>Bring over your existing library cleanly. Trade Kit supports both prior Trade Kit JSON exports and original Better Trading text backups and folder import codes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>Install &amp; Setup</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>Download &amp; Extract the Release ZIP</strong>
+          <p>Grab <code>poe-trade-kit-v2.2.0.zip</code> from <a href="https://github.com/Leuie/trade-kit/releases/latest">GitHub Releases</a> and extract it into a permanent folder (such as <code>C:\Tools\poe-trade-kit\</code>).</p>
+        </div>
+        <div class="step">
+          <strong>Enable Developer Mode in Your Browser</strong>
+          <p>Open <code>chrome://extensions</code>, <code>brave://extensions</code>, <code>edge://extensions</code>, <code>vivaldi://extensions</code>, or <code>opera://extensions</code> and switch on <strong>Developer mode</strong>.</p>
+        </div>
+        <div class="step">
+          <strong>Load Unpacked Extension</strong>
+          <p>Click <strong>Load unpacked</strong> and choose the extracted folder containing <code>manifest.json</code>.</p>
+        </div>
+        <div class="step">
+          <strong>Open the Official Trade Site</strong>
+          <p>Visit or refresh <a href="https://www.pathofexile.com/trade">pathofexile.com/trade</a> or <a href="https://www.pathofexile2.com/trade">pathofexile2.com/trade</a> and use the dock on the right edge.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Updating Safely:</strong> To update a previous installation without losing your saved searches, extract the new release ZIP directly over your original unpacked folder and click <strong>Reload</strong> on the extension card. Keeping the same folder path preserves local storage.
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2>Setup Tips</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Single Exact Search</h3>
+          <p>Press <strong>Space</strong> before typing in an item or stat box to bypass fuzzy matching for that single query without turning fuzzy mode off globally.</p>
+        </div>
+        <div class="card">
+          <h3>Better Trading Migration</h3>
+          <p>Under <strong>Tools &rarr; Local backup</strong>, type the league name your Better Trading links came from before importing text backups, since original Better Trading exports omit league names.</p>
+        </div>
+        <div class="card">
+          <h3>Non Destructive Cleanup</h3>
+          <p>Deleting a category moves its folders to Uncategorized, and deleting a folder unfiles its searches so you never lose bookmarks by accident.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>MIT Licensed &bull; Maintained by <a href="https://github.com/Leuie">Miguel Viddy (Leuie)</a></div>
+      <div>Independent community tool. Informed by the MIT licensed <a href="https://github.com/exile-center/better-trading">Better Trading</a> project.</div>
+    </footer>
+  </div>
+</body>
+</html>

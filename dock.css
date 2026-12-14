@@ -1,0 +1,12 @@
+@media (min-width: 1100px) {
+  html[data-poe2-trade-kit-open] { padding-right: 380px !important; }
+}
+.poe-kit-highlight { color: #ffe298 !important; background: #8a5d3438; }
+.poe-kit-equivalent, .poe-kit-sockets { display: block; color: #f1cc8d; font-size: .9em; }
+.poe-kit-group-hidden { display: none !important; }
+.poe-kit-pin, .poe-kit-group { margin-inline-start: 4px; }
+.poe-kit-pins { padding: 10px; border: 1px solid #746345; background: #201d17; }
+.poe-kit-pins > div { display: inline-grid; vertical-align: top; margin: 6px; padding: 8px; border: 1px solid #746345; white-space: pre-line; }
+.poe-kit-top { position: fixed; bottom: 12px; left: 12px; z-index: 50; }
+html[data-poe-kit-listing-style] .results .row[data-id] { background: #202020e0; }
+html[data-poe-kit-listing-style] .results :is(button.refresh, button.copy, button.searchBy) { display: inline-block !important; }

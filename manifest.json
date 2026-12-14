@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "PoE Trade Kit",
+  "version": "2.2.0",
+  "icons": { "128": "art/chaos-orb.png" },
+  "description": "Trading tools and local backups for Path of Exile 1 and 2.",
+  "host_permissions": ["https://poe.ninja/*"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "panel.html",
+    "default_icon": "art/chaos-orb.png",
+    "default_title": "PoE Trade Kit"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pathofexile.com/trade*",
+        "https://*.pathofexile2.com/trade*",
+        "https://*.pathofexile2.com/*/trade*",
+        "https://*.pathofexile.com/*/trade*"
+      ],
+      "js": [
+        "routes.js",
+        "sidebar.js",
+        "enhancements.js",
+        "page.js"
+      ],
+      "css": ["dock.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html"],
+      "matches": ["https://*.pathofexile.com/*", "https://*.pathofexile2.com/*"]
+    }
+  ]
+}

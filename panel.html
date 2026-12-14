@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PoE Trade Kit</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+  <header><div class="brand"><img src="art/chaos-orb.png" width="48" height="48" alt=""><div><p class="eyebrow">PATH OF EXILE</p><h1>Trade Kit</h1></div></div><div class="actions"><button id="trade1">PoE 1 ↗</button><button id="trade">PoE 2 ↗</button></div></header>
+  <main>
+    <div class="actions searchActions">
+      <button id="capture" class="primary">Save this search</button>
+      <button id="copySearch" disabled>Copy link</button>
+    </div>
+    <form id="editor" hidden>
+      <label>Search URL<input id="url" required type="url" maxlength="32768" placeholder="Paste a PoE trade search link"></label>
+      <label>Name<input id="name" required maxlength="100" placeholder="e.g. Lightning bow"></label>
+      <label for="folder">Folder</label>
+      <div class="folderPicker">
+        <select id="folder"><option value="">Unfiled</option></select>
+        <button id="newSearchFolder" type="button">New folder</button>
+      </div>
+      <label>Notes<textarea id="notes" maxlength="400" rows="2"></textarea></label>
+      <label class="check"><input id="pinned" type="checkbox"> Pin to top</label>
+      <div class="actions"><button class="primary" type="submit">Save search</button><button id="cancel" type="button">Cancel</button></div>
+    </form>
+    <nav aria-label="Trade Kit sections">
+      <button id="savedTab" aria-pressed="true">Saved</button><button id="recentTab" aria-pressed="false">Recent</button><button id="toolsTab" aria-pressed="false">Tools</button>
+    </nav>
+    <section id="library" aria-label="Search library">
+      <input id="filter" type="search" aria-label="Filter searches" placeholder="Filter by name, folder, category or league">
+      <div id="folderActions" class="actions"><button id="newCategory">New category</button><button id="newFolder">New folder</button><button id="collapseFolders">Collapse all</button><label class="check"><input type="checkbox" id="showArchived"> Show archived</label></div>
+      <div id="list"></div>
+    </section>
+    <section id="tools" hidden aria-label="Tools">
+      <h2>Currency conversion</h2>
+      <p>Enter the exchange rate for your league.</p>
+      <label>Listing price <input id="amount" type="number" min="0" step="any" value="1"></label>
+      <label>Target orbs per one listing orb <input id="rate" type="number" min="0" step="any" placeholder="e.g. 120"></label>
+      <output id="converted" aria-live="polite"></output>
+      <h2>Local backup</h2>
+      <div class="actions"><button id="backup">Download backup</button><button id="restore">Import backup file</button></div>
+      <input id="file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+      <p>Import a library, category, or folder backup. Existing bookmarks are kept.</p>
+      <label>League for original Better Trading imports<input id="legacyLeague" placeholder="e.g. Standard" maxlength="100"></label>
+      <details><summary>Paste a Better Trading backup or folder</summary>
+        <label>Backup text<textarea id="legacyText" rows="3"></textarea></label>
+        <button id="legacyImport">Import Better Trading text</button>
+      </details>
+      <h2>Trade page features</h2>
+      <div id="featureSettings"></div>
+      <button id="clear">Clear recent searches</button>
+    </section>
+    <p id="status" role="status"></p>
+    <dialog id="copyDialog">
+      <form method="dialog">
+        <label>Copy this search link<textarea id="copyUrl" readonly rows="3"></textarea></label>
+        <button>Close</button>
+      </form>
+    </dialog>
+    <dialog id="folderDialog">
+      <form id="folderForm">
+        <h2 id="folderTitle">New folder</h2>
+        <label>Name<input id="folderName" required maxlength="60"></label>
+        <label>Category<select id="folderCategory"><option value="">Uncategorized</option></select></label>
+        <fieldset><legend>Folder artwork</legend><div id="folderPresets"></div></fieldset>
+        <label>Upload a cover image<input id="folderFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label>
+        <div id="folderPreview" aria-label="Folder cover preview" hidden></div>
+        <p id="folderError" role="status"></p>
+        <div class="actions">
+          <button id="removeCover" type="button" hidden>Remove image</button>
+          <button id="cancelFolder" type="button">Cancel</button>
+          <button class="primary" type="submit">Save folder</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="categoryDialog">
+      <form id="categoryForm">
+        <h2 id="categoryTitle">New category</h2>
+        <label>Name<input id="categoryName" required maxlength="60"></label>
+        <p id="categoryError" role="status"></p>
+        <div class="actions"><button id="cancelCategory" type="button">Cancel</button><button class="primary" type="submit">Save category</button></div>
+      </form>
+    </dialog>
+    <dialog id="confirmDialog">
+      <form method="dialog">
+        <p id="confirmText"></p>
+        <div class="actions"><button value="cancel" autofocus>Cancel</button><button value="confirm" class="primary">Confirm</button></div>
+      </form>
+    </dialog>
+  </main>
+  <script src="routes.js"></script><script src="panel.js"></script>
+</body>
+</html>
